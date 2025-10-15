@@ -1,0 +1,305 @@
+<!doctype html>
+
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Зоя Фуфыгина — Портфолио</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent-1: #FF5B8B; /* pink */
+      --accent-2: #EE555D; /* coral */
+      --accent-3: #66793F; /* olive */
+      --accent-4: #393960; /* deep indigo */
+      --accent-5: #EFCCB1; /* sand */
+      --bg: #0f0f12;
+      --card-bg: rgba(255,255,255,0.03);
+      --glass: rgba(255,255,255,0.04);
+      --text: #EEF2F7;
+      --muted: rgba(238,242,247,0.65);
+      --radius: 14px;
+      font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background: linear-gradient(180deg,var(--bg), #071226 140%);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.35;
+  padding:36px;
+}
+
+/* layout */
+.container{max-width:1100px;margin:0 auto}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{
+  width:62px;height:62px;border-radius:12px;
+  background: linear-gradient(135deg,var(--accent-1),var(--accent-3));
+  display:grid;place-items:center;font-weight:700;color:white;box-shadow:0 8px 30px rgba(10,10,10,.6);
+}
+.brand h1{margin:0;font-size:20px;font-weight:600}
+.brand p{margin:0;font-size:13px;color:var(--muted)}
+
+nav{display:flex;gap:12px}
+nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;font-size:14px}
+nav a:hover{color:var(--text);background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))}
+
+main{margin-top:34px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+.intro{padding:28px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:var(--radius);backdrop-filter: blur(6px);}
+.intro h2{margin:0 0 10px 0;font-size:28px;letter-spacing:-0.02em;color:var(--accent-5)}
+.intro h3{margin:0 0 14px 0;font-size:20px;color:var(--accent-1)}
+.intro p{margin:0;color:var(--muted)}
+
+.hero-card{padding:20px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 8px 40px rgba(10,10,10,.5)}
+.meta{display:flex;gap:12px;align-items:center}
+.tag{padding:6px 10px;border-radius:999px;font-size:13px;background:linear-gradient(90deg,var(--accent-5),rgba(255,255,255,0.02));color:var(--accent-4);font-weight:600}
+
+/* sections */
+section{margin-top:26px}
+.section-title{display:flex;align-items:end;gap:14px}
+.section-title h4{margin:0;font-size:16px;color:var(--accent-5)}
+.section-title p{margin:0;color:var(--muted);font-size:13px}
+
+/* skills */
+.skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.skill{background:var(--card-bg);padding:10px 12px;border-radius:10px;font-weight:600;color:var(--muted)}
+
+/* works grid */
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:14px}
+.work{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:12px;overflow:hidden;transform:translateY(18px);opacity:0;transition:all .6s cubic-bezier(.22,.9,.26,1)}
+.work.show{transform:none;opacity:1}
+.work .thumb{height:160px;border-radius:10px;background:linear-gradient(135deg,var(--accent-4),var(--accent-1));display:grid;place-items:center;color:white;font-weight:700}
+.work h5{margin:10px 0 6px 0}
+.work p{margin:0;color:var(--muted);font-size:13px}
+
+/* contacts */
+.contacts{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.contact{padding:12px 14px;border-radius:10px;background:var(--card-bg);color:var(--muted);font-weight:600;text-decoration:none}
+
+footer{margin-top:32px;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));display:flex;justify-content:space-between;align-items:center}
+
+/* small screens */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;}
+  .works{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+  body{padding:18px}
+  .works{grid-template-columns:1fr}
+  .logo{width:52px;height:52px}
+  .intro h2{font-size:22px}
+}
+
+/* subtle micro interactions */
+.work:hover{transform:translateY(-8px) scale(1.01);box-shadow:0 14px 40px rgba(6,6,10,0.6)}
+.cta{display:inline-block;padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:white;font-weight:700;text-decoration:none}
+
+/* decorative floating blobs */
+.blob{position:fixed;right:-80px;top:-80px;width:320px;height:320px;border-radius:40%;filter:blur(36px);opacity:.22;pointer-events:none;transform:rotate(12deg)}
+.blob.b1{background:linear-gradient(45deg,var(--accent-1),var(--accent-5))}
+.blob.b2{left:-120px;bottom:-120px;right:auto;top:auto;background:linear-gradient(45deg,var(--accent-3),var(--accent-4));width:420px;height:420px;opacity:.12}
+
+/* animation helpers */
+.fade-up{transform:translateY(18px);opacity:0;transition:all .6s cubic-bezier(.22,.9,.26,1)}
+.fade-up.show{transform:none;opacity:1}
+
+  </style>
+</head>
+<body>
+  <div class="blob b1" aria-hidden></div>
+  <div class="blob b2" aria-hidden></div>  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">ZF</div>
+        <div>
+          <h1>Зоя Фуфыгина</h1>
+          <p>Дизайнер презентаций • Визуальный креатор</p>
+        </div>
+      </div><nav aria-label="Навигация">
+    <a href="#about">Обо мне</a>
+    <a href="#skills">Навыки</a>
+    <a href="#works">Работы</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="intro fade-up">
+      <h2>Зоя Фуфыгина</h2>
+      <h3>Дизайнер презентаций и визуальных решений</h3>
+      <p>Создаю презентации, подбираю цветовые палитры и делаю простые анимации. Работаю минималистично и с акцентом на композицию и цвет.</p>
+
+      <div style="margin-top:18px;display:flex;gap:10px;align-items:center">
+        <a class="cta" href="#works">Посмотреть работы</a>
+        <div class="tag">PowerPoint • Figma • Photoshop</div>
+      </div>
+    </div>
+
+    <aside class="hero-card fade-up">
+      <div class="meta">
+        <div style="flex:1">
+          <div style="font-size:13px;color:var(--muted)">Местоположение</div>
+          <div style="font-weight:700">[Твой город]</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:13px;color:var(--muted)">Статус</div>
+          <div style="font-weight:700;color:var(--accent-5)">Начинающий дизайнер</div>
+        </div>
+      </div>
+
+      <hr style="border:none;height:1px;background:rgba(255,255,255,0.03);margin:14px 0;border-radius:2px">
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <div style="min-width:120px">
+          <div style="font-size:13px;color:var(--muted)">Услуги</div>
+          <div style="font-weight:700;margin-top:6px">Презентации, палитры, простая анимация</div>
+        </div>
+        <div style="min-width:110px">
+          <div style="font-size:13px;color:var(--muted)">Опыт</div>
+          <div style="font-weight:700;margin-top:6px">Проекты и учебные работы</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <section id="about">
+    <div class="section-title">
+      <h4>Обо мне</h4>
+      <p>Немного о подходе</p>
+    </div>
+    <div style="margin-top:12px;padding:18px;border-radius:12px;background:var(--glass);">
+      <p style="margin:0;color:var(--muted)">Я изучала дизайн интерьера и моду, сейчас развиваюсь в графическом дизайне и создании презентаций. Люблю работать с цветом и искать гармонию в деталях. Быстро учусь новым инструментам и с удовольствием беру на себя творческие задачи.</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-title">
+      <h4>Навыки</h4>
+      <p>Инструменты и умения</p>
+    </div>
+    <div class="skills fade-up">
+      <div class="skill">Обработка фото</div>
+      <div class="skill">Подбор цветов (Pantone, RGB, CMYK)</div>
+      <div class="skill">Рисунок (digital)</div>
+      <div class="skill">Анимации (простые)</div>
+      <div class="skill">PowerPoint (создание презентаций)</div>
+      <div class="skill">Figma / Photoshop (базовый)</div>
+      <div class="skill">Основы 3D</div>
+      <div class="skill">Учусь программировать</div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="section-title">
+      <h4>Работы</h4>
+      <p>Здесь — миниатюры твоих проектов</p>
+    </div>
+
+    <div class="works">
+      <article class="work">
+        <div class="thumb">Здесь будет мой проект</div>
+        <h5>Презентация — кейс</h5>
+        <p>Краткое описание: оформление с акцентом на цвет и иерархию.</p>
+      </article>
+
+      <article class="work">
+        <div class="thumb">Здесь будет мой проект</div>
+        <h5>Фотообработка</h5>
+        <p>До / после: коррекция цвета и компоновка.</p>
+      </article>
+
+      <article class="work">
+        <div class="thumb">Здесь будет мой проект</div>
+        <h5>Мини-анимация</h5>
+        <p>GIF / Lottie — простой показ концепта.</p>
+      </article>
+
+      <article class="work">
+        <div class="thumb">Здесь будет мой проект</div>
+        <h5>Коллаж / палитра</h5>
+        <p>Подбор гармоничной палитры и скетч.</p>
+      </article>
+
+      <article class="work">
+        <div class="thumb">Здесь будет мой проект</div>
+        <h5>UI / макет</h5>
+        <p>Простой макет страницы или слайда.</p>
+      </article>
+
+      <article class="work">
+        <div class="thumb">Здесь будет мой проект</div>
+        <h5>Учебный проект</h5>
+        <p>Эксперимент с цветом и композицией.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="section-title">
+      <h4>Контакты</h4>
+      <p>Связаться со мной</p>
+    </div>
+
+    <div class="contacts fade-up">
+      <a class="contact" href="mailto:your-email@example.com">Email: your-email@example.com</a>
+      <a class="contact" href="https://t.me/your_telegram" target="_blank" rel="noopener">Telegram</a>
+      <a class="contact" href="#" class="contact">Kwork</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div>Созданно Зоей и ИИ • © <span id="year"></span></div>
+  <div style="color:var(--muted);font-size:13px">Made with ♥ — PowerPoint • Figma • Photoshop</div>
+</footer>
+
+  </div>  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // intersection observer for reveal
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('show');
+          io.unobserve(e.target);
+        }
+      })
+    },{threshold:0.12});
+
+    document.querySelectorAll('.work, .fade-up').forEach(el=>io.observe(el));
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('nav a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',(ev)=>{
+        ev.preventDefault();
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+      })
+    });
+
+    // Small tilt effect for hero logo (micro interaction)
+    const logo = document.querySelector('.logo');
+    let lastX=0,lastY=0;
+    document.addEventListener('mousemove', (e)=>{
+      const cx = window.innerWidth/2, cy = window.innerHeight/2;
+      const dx = (e.clientX - cx)/cx; const dy = (e.clientY - cy)/cy;
+      logo.style.transform = `rotateX(${dy*6}deg) rotateY(${dx*6}deg)`;
+    });
+
+  </script></body>
+</html>
